@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A UTM naming convention that survives reporting | Jeremy Wood</title>
+<meta name="description" content="Lowercase, fixed vocab, and one place to write it down: how to keep UTM data usable in GA4.">
+<link rel="canonical" href="https://jeremywood.digital/notes/utm-naming-convention/">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="alternate" type="application/rss+xml" title="Jeremy Wood: Notes" href="/notes/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A UTM naming convention that survives reporting | Jeremy Wood">
+<meta property="og:description" content="Lowercase, fixed vocab, and one place to write it down: how to keep UTM data usable in GA4.">
+<meta property="og:url" content="https://jeremywood.digital/notes/utm-naming-convention/">
+<meta property="og:image" content="https://jeremywood.digital/img/og-image.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A UTM naming convention that survives reporting","description":"Lowercase, fixed vocab, and one place to write it down: how to keep UTM data usable in GA4.","datePublished":"2026-12-09","author":{"@type":"Person","name":"Jeremy Wood","url":"https://jeremywood.digital/"},"mainEntityOfPage":"https://jeremywood.digital/notes/utm-naming-convention/","image":"https://jeremywood.digital/img/og-image.jpg"}</script>
+<script src="/assets/track.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><a class="brand" href="/">Jeremy Wood</a><a href="/notes/">Notes</a></div>
+<article>
+<h1>A UTM naming convention that survives reporting</h1>
+<div class="meta">2026-12-09</div>
+<p>UTM tags are free text, so small differences split one campaign into several rows. <code>LinkedIn</code>, <code>linkedin</code> and <code>linkedin.com</code> are three sources as far as reporting is concerned.</p>
+<h2>The rules I use</h2>
+<ul>
+<li>Everything lowercase, words separated by hyphens.</li>
+<li><code>utm_source</code> is the platform (<code>linkedin</code>, <code>newsletter</code>).</li>
+<li><code>utm_medium</code> is the type of channel from a short fixed list (<code>social</code>, <code>email</code>, <code>cpc</code>).</li>
+<li><code>utm_campaign</code> names the effort, ideally with a date (<code>notes-launch-2026-12</code>).</li>
+<li><code>utm_content</code> tells apart two links inside the same post.</li>
+</ul>
+<h2>Why the medium matters</h2>
+<p>GA4 assigns sessions to default channels using rules on source and medium. A medium that does not match those rules tends to land in Unassigned or Referral, which makes channel reports harder to read.</p>
+<h2>Write it down</h2>
+<p>Keep the convention and every link you have tagged in one sheet. Checking a link against the sheet before you post it takes seconds. Cleaning up a month of mixed-case data takes much longer.</p>
+</article>
+<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/jeremywood" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/jeremywood','popupwindow')">
+<p><strong>Get new notes by email.</strong> Occasional, no spam.</p>
+<input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+<input type="hidden" value="1" name="embed">
+<button type="submit">Subscribe</button>
+</form>
+</div>
+<footer>Personal site. Views are my own and do not represent my employer. No client or customer data appears here.</footer>
+<div id="consent" role="dialog" aria-label="Analytics consent">I use Google Analytics and PostHog to see which pages get read. Nothing is sold or shared for ads.<br><button class="yes">Accept</button><button class="no">Decline</button></div>
+</body>
+</html>

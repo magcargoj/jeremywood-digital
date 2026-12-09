@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Jeremy Wood: Notes</title><link>https://jeremywood.digital/notes/</link><description>Short notes on marketing data, analytics and tracking.</description>
+<item><title>A UTM naming convention that survives reporting</title><link>https://jeremywood.digital/notes/utm-naming-convention/</link><guid>https://jeremywood.digital/notes/utm-naming-convention/</guid><pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate><description>Lowercase, fixed vocab, and one place to write it down: how to keep UTM data usable in GA4.</description></item>
+<item><title>Search Console and GA4 will not match, and that is fine</title><link>https://jeremywood.digital/notes/search-console-vs-ga4/</link><guid>https://jeremywood.digital/notes/search-console-vs-ga4/</guid><pubDate>Tue, 08 Dec 2026 08:00:00 +0000</pubDate><description>Why clicks in Search Console and sessions in GA4 differ, and how to read them side by side.</description></item>
+<item><title>Why this site is my marketing data practice ground</title><link>https://jeremywood.digital/notes/why-this-site/</link><guid>https://jeremywood.digital/notes/why-this-site/</guid><pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate><description>A personal, non-commercial site used to practice with real analytics data.</description></item>
+</channel></rss>

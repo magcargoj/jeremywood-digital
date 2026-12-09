@@ -1,15 +1,27 @@
-# Jeremy Wood | Technical AdOps Portfolio
+# jeremywood.digital
 
-This is the pure HTML/CSS/JS codebase for the lightweight, high-performance portfolio website explicitly designed for Technical AdOps and Implementation role targeting.
+Personal site for Jeremy Wood. A static HTML site served by GitHub Pages (`main` branch, root) at https://jeremywood.digital. There is no build step.
 
-## Deployment Instructions (Vercel)
-This codebase is completely ready for a 1-click launch.
+## Purpose
+This is a personal learning project. It also acts as a small real-data testbed (GA4, Search Console, PostHog) for practicing marketing data workflows. It is not monetized and carries no client or employer data. Views are my own.
 
-1. Create a free account at [Vercel](https://vercel.com/)
-2. Drag and drop this entire `portfolio` folder directly into the Vercel dashboard to deploy it instantly.
-3. In Vercel, go to the "Domains" tab and link your Porkbun domain (`jeremywood.dev`).
+## Layout
+- `index.html`: home card
+- `notes/`: short posts (`notes/<slug>/index.html`), index page and `feed.xml`
+- `assets/site.css`: shared styles
+- `assets/track.js`: GA4 (consent mode v2), PostHog, first-touch UTMs, custom events (`generate_lead`, `click` for outbound links, `sign_up`), consent banner
+- `sitemap.xml`, `robots.txt`, `404.html`
+- `img/`: avatar, favicon, Open Graph image
+- `CNAME`: custom domain for GitHub Pages
 
-### Editing the Content
-Since there is no backend CMS, all content changes are made directly in `index.html`. 
-- **Resume**: The `Jeremy_Wood_AdOps_Resume.pdf` file is included in the root folder so the "Resume" download button works natively once deployed. If you update the resume, overwrite this file before deploying.
-- **Theme**: Colors and animations can be edited inside `css/styles.css`.
+## Tracking conventions
+- Events: `generate_lead` (mailto click), `click` (outbound link, with `link_url` and `link_domain`), `sign_up` (newsletter form submit).
+- GA4 and PostHog stay off until the visitor accepts the consent banner.
+- UTM values are lowercased and the first-touch set is saved as `first_utm_*` PostHog properties.
+- Convention for tagged links: lowercase, hyphens; `utm_source` = platform, `utm_medium` = `social` / `email`, `utm_campaign` = name plus month.
+
+## Newsletter
+The subscribe forms post to Buttondown. Account: https://buttondown.com/jeremywood. The API key is never stored in this repo.
+
+## Deploying
+Push to `main`. GitHub Pages publishes the root automatically. Do not add secrets or customer data to this repo, because it is public.
