@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Console and GA4 will not match, and that is fine | Jeremy Wood</title>
+<meta name="description" content="Why clicks in Search Console and sessions in GA4 differ, and how to read them side by side.">
+<link rel="canonical" href="https://jeremywood.digital/notes/search-console-vs-ga4/">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="alternate" type="application/rss+xml" title="Jeremy Wood: Notes" href="/notes/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Search Console and GA4 will not match, and that is fine | Jeremy Wood">
+<meta property="og:description" content="Why clicks in Search Console and sessions in GA4 differ, and how to read them side by side.">
+<meta property="og:url" content="https://jeremywood.digital/notes/search-console-vs-ga4/">
+<meta property="og:image" content="https://jeremywood.digital/img/og-image.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Search Console and GA4 will not match, and that is fine","description":"Why clicks in Search Console and sessions in GA4 differ, and how to read them side by side.","datePublished":"2026-12-08","author":{"@type":"Person","name":"Jeremy Wood","url":"https://jeremywood.digital/"},"mainEntityOfPage":"https://jeremywood.digital/notes/search-console-vs-ga4/","image":"https://jeremywood.digital/img/og-image.jpg"}</script>
+<script src="/assets/track.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><a class="brand" href="/">Jeremy Wood</a><a href="/notes/">Notes</a></div>
+<article>
+<h1>Search Console and GA4 will not match, and that is fine</h1>
+<div class="meta">2026-12-08</div>
+<p>People often compare Search Console clicks with GA4 sessions and expect equal numbers. They measure different things.</p>
+<h2>What each one counts</h2>
+<ul>
+<li>Search Console counts impressions and clicks on Google Search results, recorded by Google before anyone reaches your site.</li>
+<li>GA4 counts sessions after a page loads and its tag runs. Visitors who decline consent, block scripts or leave before load are missing.</li>
+</ul>
+<h2>Other differences</h2>
+<ul>
+<li>Search Console data arrives with a delay of about a couple of days.</li>
+<li>Some queries are hidden for privacy, so query totals can be lower than the page totals.</li>
+<li>One click can produce zero, one or several sessions, depending on redirects and returning visitors.</li>
+</ul>
+<h2>How to use them together</h2>
+<p>Use Search Console for what happens before the click: queries, pages, positions. Use GA4 for what happens after: engagement and conversions. Join them on page URL and date when you want a single view.</p>
+</article>
+<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/jeremywood" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/jeremywood','popupwindow')">
+<p><strong>Get new notes by email.</strong> Occasional, no spam.</p>
+<input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+<input type="hidden" value="1" name="embed">
+<button type="submit">Subscribe</button>
+</form>
+</div>
+<footer>Personal site. Views are my own and do not represent my employer. No client or customer data appears here.</footer>
+<div id="consent" role="dialog" aria-label="Analytics consent">I use Google Analytics and PostHog to see which pages get read. Nothing is sold or shared for ads.<br><button class="yes">Accept</button><button class="no">Decline</button></div>
+</body>
+</html>
