@@ -1,9 +1,42 @@
 /* jeremywood.digital tracking: GA4 (consent mode v2), PostHog, first-touch UTMs, custom events.
-   Both tools start with analytics storage denied/opted out and switch on only after "Accept". */
+   Both tools start with analytics storage denied/opted out and switch on only after "Accept".
+   Add ?notrack=1 to any URL once to stop tracking your own visits in this browser (?notrack=0 undoes it). */
 (function () {
   var GA_ID = 'G-DNJTR4388W';
   var PH_KEY = 'phc_xZz4QS6qdGHDMLe55WGUqhim4MUx5J85iDTURkvUj8rn';
   var CONSENT_KEY = 'jw_consent';
+
+  function meta(n) {
+    var m = document.querySelector('meta[name="' + n + '"]');
+    return m ? m.getAttribute('content') : '';
+  }
+
+  /* ---- Own-visit exclusion ---- */
+  var OFF = false;
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('notrack') === '1') localStorage.setItem('jw_notrack', '1');
+    if (qs.get('notrack') === '0') localStorage.removeItem('jw_notrack');
+    OFF = localStorage.getItem('jw_notrack') === '1';
+  } catch (e) {}
+
+  /* ---- Newsletter form: submit in the background, then go to /thanks/ ---- */
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target;
+    if (!f.classList || !f.classList.contains('sub') || !window.fetch) return;
+    ev.preventDefault();
+    var done = function () { location.href = '/thanks/'; };
+    fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) }).then(done, done);
+  });
+
+  if (OFF) {
+    window.gtag = function () {};
+    window.posthog = { capture: function () {}, register: function () {}, register_once: function () {}, opt_in_capturing: function () {} };
+    return;
+  }
+
+  var group = meta('jw:content-group') || 'page';
+  var slug = meta('jw:slug') || '';
 
   /* ---- GA4 with consent mode v2 (default denied) ---- */
   window.dataLayer = window.dataLayer || [];
@@ -16,7 +49,7 @@
     ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
   });
   gtag('js', new Date());
-  gtag('config', GA_ID);
+  gtag('config', GA_ID, { content_group: group, page_slug: slug });
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -29,6 +62,7 @@
     person_profiles: 'identified_only',
     opt_out_capturing_by_default: true
   });
+  posthog.register({ content_group: group, page_slug: slug });
   if (saved === 'granted') posthog.opt_in_capturing();
 
   /* ---- First-touch UTMs (kept in localStorage, sent to PostHog) ---- */
@@ -60,11 +94,21 @@
     } else if (/^https?:\/\//.test(href) && a.hostname !== location.hostname) {
       /* GA4 Enhanced measurement already records outbound clicks as "click", so send to PostHog only. */
       posthog.capture('click', { link_url: a.href, link_domain: a.hostname, outbound: true });
+    } else if (/\.(csv|pdf|xlsx?|zip)$/i.test(a.pathname)) {
+      /* GA4 Enhanced measurement records file_download; mirror it to PostHog only. */
+      posthog.capture('file_download', { file_name: a.pathname.split('/').pop(), link_url: a.href });
     }
   });
-  document.addEventListener('submit', function (ev) {
-    if (ev.target.classList && ev.target.classList.contains('sub')) track('sign_up', { method: 'newsletter' });
-  });
+
+  /* Subscribe conversion: counted once per browser session on the /thanks/ page. */
+  if (location.pathname.replace(/\/$/, '') === '/thanks') {
+    try {
+      if (!sessionStorage.getItem('jw_signup_sent')) {
+        sessionStorage.setItem('jw_signup_sent', '1');
+        track('sign_up', { method: 'newsletter' });
+      }
+    } catch (e) { track('sign_up', { method: 'newsletter' }); }
+  }
 
   /* ---- Consent banner ---- */
   function grant() {
