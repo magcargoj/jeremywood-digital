@@ -58,7 +58,8 @@
     if (href.indexOf('mailto:') === 0) {
       track('generate_lead', { method: 'email' });
     } else if (/^https?:\/\//.test(href) && a.hostname !== location.hostname) {
-      track('click', { link_url: a.href, link_domain: a.hostname, outbound: true });
+      /* GA4 Enhanced measurement already records outbound clicks as "click", so send to PostHog only. */
+      posthog.capture('click', { link_url: a.href, link_domain: a.hostname, outbound: true });
     }
   });
   document.addEventListener('submit', function (ev) {
