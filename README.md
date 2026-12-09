@@ -15,7 +15,7 @@ This is a personal learning project. It also acts as a small real-data testbed (
 - `CNAME`: custom domain for GitHub Pages
 
 ## Tracking conventions
-- Events: `generate_lead` (mailto click), `click` (outbound link, with `link_url` and `link_domain`), `sign_up` (newsletter form submit).
+- Events: `generate_lead` (mailto click), `click` (outbound link, PostHog only; GA4 Enhanced measurement records it there), `sign_up` (newsletter form submit).
 - GA4 and PostHog stay off until the visitor accepts the consent banner.
 - UTM values are lowercased and the first-touch set is saved as `first_utm_*` PostHog properties.
 - Convention for tagged links: lowercase, hyphens; `utm_source` = platform, `utm_medium` = `social` / `email`, `utm_campaign` = name plus month.
