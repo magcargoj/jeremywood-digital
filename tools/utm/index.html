@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTM link builder | Jeremy Wood</title>
+<meta name="description" content="Build consistently named UTM links: lowercase, hyphenated, copy-ready.">
+<link rel="canonical" href="https://jeremywood.digital/tools/utm/">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="alternate" type="application/rss+xml" title="Jeremy Wood: Notes" href="/notes/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UTM link builder | Jeremy Wood">
+<meta property="og:description" content="Build consistently named UTM links: lowercase, hyphenated, copy-ready.">
+<meta property="og:url" content="https://jeremywood.digital/tools/utm/">
+<meta property="og:image" content="https://jeremywood.digital/img/og-image.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="jw:content-group" content="tool">
+<meta name="jw:slug" content="utm-builder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UTM link builder","url":"https://jeremywood.digital/tools/utm/","applicationCategory":"BusinessApplication"}</script>
+<script src="/assets/track.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><a class="brand" href="/">Jeremy Wood</a><span><a href="/notes/">Notes</a><a href="/tools/utm/">Tools</a><a href="/about/">About</a></span></div>
+<h1>UTM link builder</h1>
+<p>Builds a tagged link using the <a href="/notes/utm-naming-convention/">naming convention from my notes</a>: lowercase, spaces become hyphens. Nothing you type here is sent anywhere.</p>
+<form id="utm" class="tool" onsubmit="return false">
+<label>Page URL<input id="u_base" type="url" placeholder="https://jeremywood.digital/notes/" required></label>
+<label>Source (platform)<input id="u_source" placeholder="linkedin"></label>
+<label>Medium<select id="u_medium"><option>social</option><option>email</option><option>cpc</option><option>referral</option><option>newsletter</option></select></label>
+<label>Campaign<input id="u_campaign" placeholder="notes-launch-2026-12"></label>
+<label>Content (optional)<input id="u_content" placeholder="post-1"></label>
+<label>Term (optional)<input id="u_term" placeholder=""></label>
+</form>
+<h2>Your link</h2>
+<textarea id="u_out" readonly rows="3" aria-label="Tagged link"></textarea>
+<p><button id="u_copy" type="button" class="btn-solid">Copy link</button> <span id="u_msg" class="meta"></span></p>
+<p>Keep a record of every link you tag. Here is a <a href="/downloads/utm-tracking-template.csv" download>CSV template</a> for that.</p>
+<script src="/assets/utm.js"></script>
+</div>
+<footer>Personal site. Views are my own and do not represent my employer. No client or customer data appears here. <a href="/privacy/">Privacy</a></footer>
+<div id="consent" role="dialog" aria-label="Analytics consent">I use Google Analytics and PostHog to see which pages get read. Nothing is sold or shared for ads. <a href="/privacy/">Details</a><br><button class="yes">Accept</button><button class="no">Decline</button></div>
+</body>
+</html>

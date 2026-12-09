@@ -33,3 +33,11 @@ footer{max-width:680px;margin:3rem auto 0;color:var(--p300);font-size:.8rem}
 #consent{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:520px;margin:0 auto;background:#272763;border:1px solid rgba(132,134,254,.3);border-radius:14px;padding:1rem 1.25rem;font-size:.85rem;display:none;z-index:10}
 #consent button{margin:.5rem .5rem 0 0;padding:.45rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--text);cursor:pointer;font-weight:600}
 #consent button.yes{background:var(--primary);color:#1E1D1B;border-color:var(--primary)}
+.nav a{margin-left:1.25rem}.nav .brand{margin-left:0}
+.related{margin-top:2.5rem}.related h2{font-size:1.1rem;margin-bottom:.5rem;color:var(--p100)}.related ul{list-style:none}.related li{margin-bottom:.35rem}
+form.tool{display:grid;gap:.9rem;margin:1.5rem 0}
+form.tool label{display:block;font-size:.9rem;color:var(--p100)}
+form.tool input,form.tool select,#u_out{width:100%;padding:.7rem;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:var(--text);font-size:1rem;margin-top:.25rem;font-family:inherit}
+#u_out{word-break:break-all}
+.btn-solid{background:var(--primary);color:#1E1D1B;border:0;padding:.65rem 1.1rem;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
+footer a,#consent a{color:var(--primary)}

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /thanks/
 
 Sitemap: https://jeremywood.digital/sitemap.xml
